@@ -806,6 +806,30 @@ footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{ou
   .shop-sticky.is-stuck .chips{gap:4px}
   .shop-sticky.is-stuck .chip{min-height:29px;padding:3px 2px}
 }
+
+/* ===== Điện thoại: góc vuông hết, không bo tròn chỗ nào nữa — nút
+   "Mua sách ngay", nút banner, ô danh mục và icon trong ô, thẻ sách và
+   bìa sách, thanh tìm kiếm, nút danh mục, nút "Mua trên Shopee", nút xem
+   thêm, cặp mũi tên nổi, hộp xem sách, ô tìm sách ở chân trang, icon
+   logo... tất cả thành góc vuông. Máy tính giữ nguyên bo tròn như cũ. ===== */
+@media(max-width:820px){
+  *,*::before,*::after{border-radius:0!important}
+  /* Icon logo: nền cam vuông lấp đầy ô, góc vuông hẳn thay vì bo tròn */
+  .logo-mark{background:#f26522}
+  .logo-mark svg rect{rx:0;ry:0}
+}
+
+/* ===== Khung chào trên banner: đưa lại gần Hạnh hơn và cho nền trong mờ
+   (trắng mờ, làm mờ nhẹ phía sau) thay vì trắng đục, để khung như lời
+   Hạnh nói ngay cạnh cô mà không che mất hình. Chữ vẫn đậm, dễ đọc.
+   Điện thoại khung này đang ẩn như cũ. ===== */
+@media(min-width:821px){
+  .hero-card{left:54%;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px rgba(28,43,58,.12)}
+  .hero-card::after{background:rgba(255,255,255,.58)}
+}
+@media(min-width:821px) and (max-width:1100px){
+  .hero-card{left:55%}
+}
 </style>
 </head>
 <body>
