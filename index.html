@@ -481,14 +481,16 @@ footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{ou
 .cat-featured:hover .cat-title{color:var(--orange-d)}
 /* Dải vàng lan hết bề ngang, mờ dần ở mí trên và mí dưới */
 .cat-featured::after{content:"";position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100vw;z-index:-2;background:linear-gradient(180deg,rgba(253,243,211,0) 0%,#fdf3d3 18%,#fbe7b8 52%,#fdf3d3 84%,rgba(253,243,211,0) 100%)}
-/* Ảnh Hạnh xòe sách nằm chìm, lan từ mép trái trang qua phần chữ tới mí sách rồi mờ dần */
-.cat-featured::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:min(80vw,1020px);z-index:-1;opacity:.80;filter:brightness(1.10) saturate(1.10) contrast(1.03);background:
+/* Ảnh Hạnh xòe sách nằm chìm ở mép ngoài bên trái, rõ mặt; càng vào giữa càng
+   phủ kem mờ dần để khối chữ ở giữa dễ đọc, rồi tan hẳn trước mí sách */
+.cat-featured::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:min(52vw,640px);z-index:-1;opacity:.88;filter:brightness(1.10) saturate(1.10) contrast(1.03);background:
   linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 80%,#fff 100%),
-  linear-gradient(90deg,rgba(253,246,222,.94) 0%,rgba(253,246,222,.76) 24%,rgba(253,246,222,.34) 48%,rgba(251,231,184,.10) 72%,rgba(251,231,184,0) 100%),
-  url(assets/hanh-xoe-ba-cuon-sach-mat-min-gon.webp) 4% 20%/112% auto no-repeat;
-  -webkit-mask-image:linear-gradient(90deg,#000 58%,transparent 99%);mask-image:linear-gradient(90deg,#000 58%,transparent 99%)}
-/* Khối chữ xích xuống ngang hàng mấy cuốn sách ở hàng dưới, không còn đè lên mặt Hạnh khi mở rộng trang */
-.cat-featured .cat-main{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-width:0;background:none;border:0;padding:0 0 34px;text-align:left;font:inherit;cursor:pointer;transform:translate(-10px,0);text-shadow:0 1px 0 rgba(253,246,222,.7),0 0 16px rgba(253,246,222,.6)}
+  linear-gradient(90deg,rgba(253,246,222,.16) 0%,rgba(253,246,222,.10) 26%,rgba(253,246,222,.48) 55%,rgba(253,246,222,.86) 80%,rgba(253,246,222,.94) 100%),
+  url(assets/hanh-xoe-ba-cuon-sach-mat-min-gon.webp) 80% 14%/185% auto no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 99%);mask-image:linear-gradient(90deg,#000 62%,transparent 99%)}
+/* Khối chữ đưa vào giữa, nằm giữa hình Hạnh ở mép trái và 8 cuốn sách bên phải,
+   xích xuống ngang hàng mấy cuốn sách ở hàng dưới */
+.cat-featured .cat-main{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-width:0;background:none;border:0;padding:0 0 34px;text-align:left;font:inherit;cursor:pointer;transform:translate(clamp(90px,15vw,215px),0);text-shadow:0 1px 0 rgba(253,246,222,.7),0 0 16px rgba(253,246,222,.6)}
 .cat-featured .cat-title{font-size:19px;line-height:1.35;white-space:nowrap;transition:color .15s}
 .cat-featured .cat-sub{display:block;margin-top:7px;font-size:16.5px;line-height:1.5;white-space:nowrap}
 .cat-featured .cat-meta{display:block;margin-top:4px;font-size:15.5px;line-height:1.55;color:#2f3a47}
@@ -513,13 +515,13 @@ footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{ou
 .model-book .cover::before{content:"";position:absolute;top:0;bottom:0;left:0;width:15px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,rgba(0,0,0,.30),rgba(0,0,0,.10) 45%,rgba(255,255,255,.22) 72%,rgba(0,0,0,.08));pointer-events:none}
 @media(max-width:900px){
   .cat-featured{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 18px}
-  /* Điện thoại: ảnh chìm lan hết bề ngang, từ phần chữ xuống tới mí sách phía dưới */
+  /* Điện thoại: Hạnh dời ra mép ngoài bên trái, khối chữ canh giữa phía dưới mặt cô */
   .cat-featured::before{left:calc(50% - 50vw);width:100vw;bottom:auto;height:300px;background:
-    linear-gradient(180deg,#fff 0%,rgba(253,246,222,.50) 16%,rgba(253,246,222,.26) 58%,rgba(251,231,184,.06) 88%,rgba(251,231,184,0) 100%),
-    linear-gradient(90deg,rgba(253,246,222,.74) 0%,rgba(253,246,222,.30) 55%,rgba(251,231,184,.04) 100%),
-    url(assets/hanh-xoe-ba-cuon-sach-mat-min-gon.webp) 6% 16%/cover no-repeat;
+    linear-gradient(180deg,#fff 0%,rgba(253,246,222,.34) 16%,rgba(253,246,222,.30) 58%,rgba(251,231,184,.10) 88%,rgba(251,231,184,0) 100%),
+    linear-gradient(90deg,rgba(253,246,222,.10) 0%,rgba(253,246,222,.34) 55%,rgba(253,246,222,.72) 100%),
+    url(assets/hanh-xoe-ba-cuon-sach-mat-min-gon.webp) 165% 16%/cover no-repeat;
     -webkit-mask-image:linear-gradient(180deg,#000 64%,transparent 99%);mask-image:linear-gradient(180deg,#000 64%,transparent 99%)}
-  .cat-featured .cat-main{min-height:178px;justify-content:flex-end;padding-bottom:0;transform:translate(-4px,6px)}
+  .cat-featured .cat-main{min-height:178px;justify-content:flex-end;align-items:center;padding-bottom:0;text-align:center;transform:translate(0,6px)}
   .cat-featured .cat-title{font-size:17.5px}
   /* Điện thoại: 8 cuốn xếp hai hàng bốn cuốn, nhỏ lại so với trước, canh giữa trên dải vàng */
   .cat-covers{justify-content:center;gap:20px 14px;padding:4px 10px 12px 0;width:88%;justify-self:center}
