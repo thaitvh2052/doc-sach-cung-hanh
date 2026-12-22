@@ -780,6 +780,32 @@ footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{ou
   .buy{font-size:13px}
   .search button{padding:0 10px}
 }
+
+/* ===== Thanh tìm kiếm + tất cả nút danh mục là MỘT KHỐI: kéo trang tới lưới
+   sách là cả khối nhảy lên dính ngay dưới đầu trang — thanh tìm kiếm trên
+   cùng, hàng nút ngay dưới — kéo suốt lưới sách vẫn thấy, khỏi kéo ngược
+   lên tìm. Lúc dính, khối thu gọn (bỏ dòng "GỢI Ý HÔM NAY", nút nhỏ lại)
+   để không bít màn hình điện thoại, chừa chỗ hiện sách. ===== */
+.shop-sticky{position:sticky;top:var(--header-h,64px);z-index:40;margin-bottom:16px;border-radius:20px}
+.shop-sticky .chips-bar{position:static;margin-bottom:0}
+.shop-sticky.is-stuck{box-shadow:0 12px 26px rgba(28,43,58,.18)}
+.shop-sticky.is-stuck .shop-bar{padding:10px 14px 6px}
+.shop-sticky.is-stuck .shop-title{display:none}
+.shop-sticky.is-stuck .search{margin-top:0}
+.shop-sticky.is-stuck .chips-bar{background:rgba(255,247,236,.97)}
+@media(max-width:820px){
+  .shop-sticky{margin-bottom:10px;border-radius:12px}
+  .shop-sticky.is-stuck .shop-bar{padding:7px 9px 4px}
+}
+@media(max-width:640px){
+  .shop-sticky{margin-bottom:9px;border-radius:10px}
+  .shop-sticky.is-stuck .shop-bar{padding:6px 8px 3px}
+  .shop-sticky.is-stuck .search input{min-height:36px;padding:6px 10px}
+  .shop-sticky.is-stuck .search button{min-height:36px}
+  .shop-sticky.is-stuck .chips-bar{padding:4px 7px 6px}
+  .shop-sticky.is-stuck .chips{gap:4px}
+  .shop-sticky.is-stuck .chip{min-height:29px;padding:3px 2px}
+}
 </style>
 </head>
 <body>
@@ -890,18 +916,21 @@ footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{ou
   <!-- Lưới mua kiểu Shopee -->
   <section class="shop" id="mua-sach">
     <div class="wrap">
-      <div class="shop-bar">
-        <div class="shop-title">
-          <h2>GỢI Ý HÔM NAY</h2>
-          <span class="tag">Mua trên Shopee</span>
+      <!-- Thanh tìm kiếm + hàng nút danh mục là một khối dính trên cùng khi kéo trang -->
+      <div class="shop-sticky" id="shopSticky">
+        <div class="shop-bar">
+          <div class="shop-title">
+            <h2>GỢI Ý HÔM NAY</h2>
+            <span class="tag">Mua trên Shopee</span>
+          </div>
+          <form class="search" id="searchForm">
+            <input id="searchInput" type="search" placeholder="Gõ tên sách, sách hiện ngay bên dưới" aria-label="Tìm sách">
+            <button type="submit"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>Tìm kiếm</button>
+          </form>
         </div>
-        <form class="search" id="searchForm">
-          <input id="searchInput" type="search" placeholder="Gõ tên sách, sách hiện ngay bên dưới" aria-label="Tìm sách">
-          <button type="submit"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>Tìm kiếm</button>
-        </form>
-      </div>
-      <div class="chips-bar" id="chipsBar">
-        <div class="chips" id="chips" aria-label="Chọn danh mục sách"></div>
+        <div class="chips-bar" id="chipsBar">
+          <div class="chips" id="chips" aria-label="Chọn danh mục sách"></div>
+        </div>
       </div>
       <p class="shop-count" id="shopCount" aria-live="polite"></p>
       <div class="grid" id="grid"></div>
@@ -1161,15 +1190,24 @@ function renderGrid(){
   more.style.display = list.length > state.shown ? "" : "none";
   document.getElementById("moreBtn").textContent = "Xem thêm sách (còn " + (list.length - state.shown).toLocaleString("vi-VN") + " cuốn)";
 }
+/* Chiều cao khối tìm kiếm + danh mục lúc đã dính trên cùng (dòng tiêu đề
+   "GỢI Ý HÔM NAY" ẩn đi khi dính nên trừ phần đó ra) */
+function stickyBlockH(){
+  var block = document.getElementById("shopSticky");
+  var title = block.querySelector(".shop-title");
+  var extra = (block.classList.contains("is-stuck") || !title || title.offsetParent === null)
+    ? 0 : title.offsetHeight + 8;
+  return block.offsetHeight - extra;
+}
 function setCat(id, scroll){
   /* Bấm chọn mục thì bỏ chữ đang tìm, hiện trọn sách của mục đó */
   state.cat = id; state.q = ""; state.shown = PAGE;
   document.getElementById("searchInput").value = "";
   renderCats(); renderGrid();
   if(scroll){
-    /* Đưa về đầu lưới sách, thanh danh mục dính ngay dưới đầu trang */
+    /* Đưa về đầu lưới sách, khối tìm kiếm + danh mục dính ngay dưới đầu trang */
     var headerH = document.querySelector("header").offsetHeight;
-    var barH = document.getElementById("chipsBar").offsetHeight;
+    var barH = stickyBlockH();
     var count = document.getElementById("shopCount");
     var y = count.getBoundingClientRect().top + window.scrollY - headerH - barH - 12;
     var far = Math.abs(y - window.scrollY) > window.innerHeight * 1.5;
@@ -1189,7 +1227,7 @@ function goToBook(idx){
   var card = document.querySelector('.card[data-card-book="' + idx + '"]');
   if(!card) return;
   var headerH = document.querySelector("header").offsetHeight;
-  var barH = document.getElementById("chipsBar").offsetHeight;
+  var barH = stickyBlockH();
   var y = card.getBoundingClientRect().top + window.scrollY - headerH - barH - 16;
   var far = Math.abs(y - window.scrollY) > window.innerHeight * 1.5;
   window.scrollTo({top: Math.max(0, y), behavior: far ? "instant" : "smooth"});
@@ -1199,16 +1237,19 @@ function goToBook(idx){
   if(buy) buy.focus({preventScroll: true});
 }
 
-/* Đo chiều cao đầu trang để thanh danh mục dính khít bên dưới, và nhận biết lúc nó đã dính */
+/* Đo chiều cao đầu trang để khối tìm kiếm + danh mục dính khít bên dưới, và nhận biết lúc cả khối đã dính */
 (function(){
-  var header = document.querySelector("header"), bar = document.getElementById("chipsBar");
+  var header = document.querySelector("header"), bar = document.getElementById("chipsBar"),
+      block = document.getElementById("shopSticky");
   function measure(){ document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px"); }
   var ticking = false;
   function checkStuck(){
     ticking = false;
-    var stuck = bar.getBoundingClientRect().top <= header.offsetHeight + 0.5 &&
-                document.getElementById("mua-sach").getBoundingClientRect().bottom > header.offsetHeight + bar.offsetHeight;
+    /* Cả khối tìm kiếm + danh mục đã nhảy lên dính ngay dưới đầu trang chưa */
+    var stuck = block.getBoundingClientRect().top <= header.offsetHeight + 0.5 &&
+                document.getElementById("mua-sach").getBoundingClientRect().bottom > header.offsetHeight + block.offsetHeight;
     bar.classList.toggle("is-stuck", stuck);
+    block.classList.toggle("is-stuck", stuck);
   }
   measure(); checkStuck();
   window.addEventListener("load", function(){ measure(); checkStuck(); });
@@ -1280,6 +1321,15 @@ function applySearch(){
   if(q && state.cat !== "all"){ state.cat = "all"; renderCats(); }
   state.q = q; state.shown = PAGE;
   renderGrid();
+  /* Đang kéo sâu trong lưới sách mà gõ tìm ở khối dính trên cùng thì đưa
+     ngay về đầu kết quả, ngay dưới khối, khỏi bị khối che mất hàng đầu */
+  var block = document.getElementById("shopSticky");
+  if(block.classList.contains("is-stuck")){
+    var headerH = document.querySelector("header").offsetHeight;
+    var count = document.getElementById("shopCount");
+    var y = count.getBoundingClientRect().top + window.scrollY - headerH - block.offsetHeight - 8;
+    if(Math.abs(y - window.scrollY) > 4) window.scrollTo({top: Math.max(0, y), behavior: "instant"});
+  }
 }
 document.getElementById("searchForm").addEventListener("submit", function(e){
   e.preventDefault();
