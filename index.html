@@ -709,6 +709,39 @@ footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{ou
   .chip{font-size:13px}
   .buy{font-size:14px}
 }
+
+/* ===== Thanh tìm kiếm dài nằm trên, 8 nút danh mục dồn một hàng ngay dưới:
+   Công nghệ & Kiếm tiền và Thời trang nằm ngay sau Kiến thức, không rớt hàng hai.
+   Hai thanh dính liền thành một khối; kéo xuống thì hàng danh mục dính dưới đầu trang. ===== */
+.shop-bar{margin-bottom:0;border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:16px 16px 12px;box-shadow:none}
+.search{margin-top:12px;border-radius:999px}
+.search input{padding-left:22px}
+.search button{display:flex;align-items:center;gap:8px;padding:0 30px}
+.chips-bar{border-top:0;border-radius:0 0 20px 20px;padding:2px 14px 14px;margin-bottom:16px;background:#fff}
+.chips{flex-wrap:nowrap;gap:7px;justify-content:stretch}
+.chip{flex:1 1 auto;padding:9px 10px;font-size:14px;min-height:44px}
+.chips-bar.is-stuck{padding:10px 14px;border-radius:0 0 20px 20px}
+.chips-bar.is-stuck .chip{min-height:42px}
+/* Màn hình vừa: nút dùng tên ngắn cho vẫn đủ một hàng */
+@media(max-width:1120px) and (min-width:821px){
+  .chip-full{display:none}
+  .chip-m{display:inline}
+  .chip{font-size:13.5px;padding:8px 6px}
+}
+@media(max-width:820px){
+  .shop-bar{padding:12px 12px 10px;border-radius:16px 16px 0 0}
+  .search input{padding-left:16px}
+  .search button{padding:0 18px}
+  .chips-bar{border-radius:0 0 16px 16px;padding:2px 10px 11px;margin-bottom:12px}
+  .chips-bar.is-stuck{padding:8px 10px;border-radius:0 0 16px 16px}
+}
+@media(max-width:640px){
+  /* Điện thoại: thanh tìm kiếm dài trên cùng, 8 nút tên ngắn xếp 4 nút x 2 hàng,
+     hàng hai kết thúc bằng Kiến thức, Công nghệ, Thời trang */
+  .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .chip{padding:7px 3px;font-size:13.5px;min-height:40px}
+  .chips-bar.is-stuck .chip{font-size:13.5px;padding:6px 3px;min-height:38px}
+}
 </style>
 </head>
 <body>
@@ -826,10 +859,9 @@ footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{ou
         </div>
         <form class="search" id="searchForm">
           <input id="searchInput" type="search" placeholder="Gõ tên sách, sách hiện ngay bên dưới" aria-label="Tìm sách">
-          <button type="submit">Tìm kiếm</button>
+          <button type="submit"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>Tìm kiếm</button>
         </form>
       </div>
-      <p class="chips-hint">Bấm chọn mục mình thích, sách sẽ hiện ngay bên dưới.</p>
       <div class="chips-bar" id="chipsBar">
         <div class="chips" id="chips" aria-label="Chọn danh mục sách"></div>
       </div>
@@ -941,9 +973,9 @@ var CATS = [
   {id:"all", name:"Tất cả sách", m:"Tất cả", desc:"Toàn bộ tủ sách của Hạnh", icon:"📚", bg:"#fdf3e7"},
   {id:"kinh-doanh", name:"Kinh doanh & Đầu tư", m:"Kinh doanh", desc:"Làm giàu, đàm phán, đầu tư", icon:"💼", bg:"#e8f0fe"},
   {id:"ky-nang", name:"Kỹ năng sống", m:"Kỹ năng", desc:"Tư duy, giao tiếp, thói quen", icon:"🌱", bg:"#e6f4ea"},
-  {id:"van-hoc", name:"Truyện, Tâm linh & Chữa lành", m:"Chữa lành", desc:"Truyện hay, Muôn kiếp nhân sinh, sách chữa lành", icon:"🕊️", bg:"#fce8f3"},
+  {id:"van-hoc", name:"Truyện, Tâm linh & Chữa lành", short:"Tâm linh & Chữa lành", m:"Chữa lành", desc:"Truyện hay, Muôn kiếp nhân sinh, sách chữa lành", icon:"🕊️", bg:"#fce8f3"},
   {id:"kien-thuc", name:"Kiến thức", m:"Kiến thức", desc:"Học tập, sức khỏe, nấu ăn, hiểu đời", icon:"🔭", bg:"#fff4d6"},
-  {id:"cong-nghe", name:"Công nghệ & Kiếm tiền online", m:"Công nghệ", desc:"Affiliate, YouTube, AI đang được quan tâm", icon:"🤖", bg:"#e3f2fd"},
+  {id:"cong-nghe", name:"Công nghệ & Kiếm tiền online", short:"Công nghệ & Kiếm tiền", m:"Công nghệ", desc:"Affiliate, YouTube, AI đang được quan tâm", icon:"🤖", bg:"#e3f2fd"},
   {id:"thoi-trang", name:"Thời trang", m:"Thời trang", desc:"Phối đồ, phong cách, mặc đẹp", icon:"👗", bg:"#fce4ec"},
   {id:"chien-tranh-tho-van", name:"Văn học thời kháng chiến & Thơ văn", short:"Thơ văn kháng chiến", m:"Thơ văn", desc:"Tôi yêu quê hương một thời để nhớ", icon:"🎖️", bg:"#e9f0e2"}
 ];
@@ -1092,7 +1124,9 @@ function renderGrid(){
   document.getElementById("moreBtn").textContent = "Xem thêm sách (còn " + (list.length - state.shown).toLocaleString("vi-VN") + " cuốn)";
 }
 function setCat(id, scroll){
-  state.cat = id; state.shown = PAGE;
+  /* Bấm chọn mục thì bỏ chữ đang tìm, hiện trọn sách của mục đó */
+  state.cat = id; state.q = ""; state.shown = PAGE;
+  document.getElementById("searchInput").value = "";
   renderCats(); renderGrid();
   if(scroll){
     /* Đưa về đầu lưới sách, thanh danh mục dính ngay dưới đầu trang */
@@ -1216,7 +1250,7 @@ document.getElementById("searchForm").addEventListener("submit", function(e){
 });
 document.getElementById("searchInput").addEventListener("input", function(){
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(applySearch, 120);
+  searchTimer = setTimeout(applySearch, 70);
 });
 
 function renderFooterBooks(){
