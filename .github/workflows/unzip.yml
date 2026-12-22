@@ -1,21 +1,26 @@
 name: Unzip site
-on: push
+on:
+  push:
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
   unzip:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Unzip site
         run: |
-          cat site-split.z01 site-split.zip > site-full.zip
-          zip -FF site-full.zip --out site-fixed.zip
-          unzip -o site-fixed.zip
-          rm -f site-split.z01 site-split.zip site-full.zip site-fixed.zip
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Doc Sach Cung Hanh site"
-          git push
+          if [ -f site-split.zip ]; then
+            zip -s 0 site-split.zip --out site-full.zip
+            unzip -o site-full.zip
+            rm -f site-split.z01 site-split.zip site-full.zip
+            ls -la
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Doc Sach Cung Hanh site"
+            git push
+          fi
