@@ -1473,6 +1473,54 @@ function closeBookLightbox(){
 document.addEventListener("keydown", function(e){
   if(e.key === "Escape") closeBookLightbox();
 });
+/* Bấm mục trên đầu trang / chân trang (Trang chủ, Danh mục sách, Sách nổi bật,
+   Mua sách, Về Hạnh): đưa thẳng tới đúng mục đó. Không để trình duyệt tự cuộn
+   mượt theo neo khi đường đi xa: cuộn qua lưới sách sẽ kích hoạt tự tải thêm
+   sách, trang dài ra giữa chừng, mục đích (nhất là Về Hạnh nằm sau lưới sách)
+   bị đẩy xuống nên trang dừng sai chỗ, không tới đúng mục. Xa thì nhảy thẳng
+   như cặp mũi tên lên/xuống, gần thì cuộn mượt như cũ. */
+function goToSection(hash){
+  var el = hash && hash.length > 1 ? document.querySelector(hash) : null;
+  if(!el) return false;
+  var headerH = document.querySelector("header").offsetHeight;
+  var y = hash === "#top" ? 0 : el.getBoundingClientRect().top + window.scrollY - headerH - 10;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var far = Math.abs(y - window.scrollY) > window.innerHeight * 2.5;
+  /* Đường đi ngang qua cuối lưới sách (nút Xem thêm) cũng phải nhảy thẳng,
+     dù gần: cuộn mượt ngang qua đó là sách tự tải thêm, mục đích bị đẩy đi. */
+  var more = document.getElementById("moreWrap");
+  var moreY = more ? more.getBoundingClientRect().top + window.scrollY : -1;
+  var crossesGrid = moreY > -1 &&
+    ((window.scrollY < moreY && y > moreY - window.innerHeight) ||
+     (window.scrollY > moreY && y < moreY));
+  window.scrollTo({top: Math.max(0, y), behavior: (reduce || far || crossesGrid || hash === "#gioi-thieu") ? "instant" : "smooth"});
+  if(window.history && history.pushState) history.pushState(null, "", hash);
+  document.querySelectorAll("nav a").forEach(function(a){
+    a.classList.toggle("on", a.getAttribute("href") === hash);
+  });
+  return true;
+}
+/* Mở trang bằng đường link có sẵn mục (…/#gioi-thieu): sau khi trang tải xong
+   đưa lại đúng mục đó, phòng hình/chữ tải muộn làm xô lệch vị trí. Khách đã
+   tự kéo trang rồi thì không giành nữa. */
+(function(){
+  if(!location.hash || location.hash.length < 2) return;
+  var touched = false;
+  ["wheel","touchstart","keydown"].forEach(function(ev){
+    window.addEventListener(ev, function(){ touched = true; }, {passive:true, once:true});
+  });
+  window.addEventListener("load", function(){
+    if(touched) return;
+    var el = document.querySelector(location.hash);
+    if(!el) return;
+    var headerH = document.querySelector("header").offsetHeight;
+    var y = location.hash === "#top" ? 0 : el.getBoundingClientRect().top + window.scrollY - headerH - 10;
+    window.scrollTo({top: Math.max(0, y), behavior: "instant"});
+    document.querySelectorAll("nav a").forEach(function(a){
+      a.classList.toggle("on", a.getAttribute("href") === location.hash);
+    });
+  });
+})();
 document.addEventListener("click", function(e){
   var gotoBook = e.target.closest("[data-goto-book]");
   if(gotoBook){ goToBook(Number(gotoBook.getAttribute("data-goto-book"))); return; }
@@ -1486,16 +1534,24 @@ document.addEventListener("click", function(e){
   var cat = e.target.closest("[data-cat]");
   if(cat){ setCat(cat.getAttribute("data-cat"), true); return; }
   var cl = e.target.closest("[data-cat-link]");
-  if(cl){ setCat(cl.getAttribute("data-cat-link"), false); return; }
+  if(cl){ e.preventDefault(); setCat(cl.getAttribute("data-cat-link"), false); goToSection("#mua-sach"); return; }
   var go = e.target.closest("[data-goto]");
-  if(go){ document.querySelector(go.getAttribute("data-goto")).scrollIntoView({behavior:"smooth"}); }
+  if(go){ goToSection(go.getAttribute("data-goto")); return; }
+  var anchor = e.target.closest('a[href^="#"]');
+  if(anchor && anchor.getAttribute("href").length > 1){
+    if(goToSection(anchor.getAttribute("href"))) e.preventDefault();
+  }
 });
 document.getElementById("moreBtn").addEventListener("click", function(){
   state.shown += PAGE; renderGrid();
 });
 if("IntersectionObserver" in window){
   new IntersectionObserver(function(entries){
-    if(entries[0].isIntersecting && filtered().length > state.shown){
+    /* Chỉ tự tải thêm khi khách kéo xuống gần cuối lưới (nút Xem thêm còn ở
+       phía dưới màn hình). Đã nhảy qua lưới tới mục Về Hạnh/chân trang thì
+       nút nằm phía trên màn hình: không tải thêm nữa, kẻo sách mới đẩy mục
+       Về Hạnh xuống xa và trang bỗng nằm giữa lưới sách. */
+    if(entries[0].isIntersecting && entries[0].boundingClientRect.top > 0 && filtered().length > state.shown){
       state.shown += PAGE; renderGrid();
     }
   }, {rootMargin:"600px"}).observe(document.getElementById("moreWrap"));
