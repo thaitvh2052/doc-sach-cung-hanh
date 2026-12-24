@@ -429,7 +429,10 @@ footer .foot-links ul.foot-nav a{min-height:40px;padding:6px 0}
 .foot-owner-zalo a{font-weight:800;color:#fff;text-decoration:underline;text-underline-offset:4px}
 .disclosure p{margin:0 0 5px}
 .disclosure p:last-child{margin-bottom:0}
-@media(max-width:640px){.foot-owner{margin-top:16px}.foot-owner img{width:66px;margin:0 -8px 0 -6px;object-position:58% 30%}.foot-owner-name{font-size:16.5px}.foot-owner-text p{font-size:14.5px;line-height:1.55}}
+/* Điện thoại: chân dung giữ nguyên tỉ lệ gốc (không kéo dài theo khối chữ
+   nên không bị cắt nửa mặt), đặt bên trái cho chữ chảy quanh rồi xuống
+   hết bề ngang bên dưới hình. */
+@media(max-width:640px){.foot-owner{display:block;margin-top:16px}.foot-owner::after{content:"";display:block;clear:both}.foot-owner img{float:left;width:128px;height:auto;aspect-ratio:1085/1450;align-self:auto;margin:2px 14px 8px 0;object-position:50% 50%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 8%,#000 92%,transparent 100%)}.foot-owner-text{margin-left:0}.foot-owner-name{font-size:16.5px}.foot-owner-text p{font-size:14.5px;line-height:1.55}}
 .foot-bottom{justify-content:space-between;flex-wrap:wrap;margin-top:12px;padding-top:12px}
 footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 @media(max-width:640px){
