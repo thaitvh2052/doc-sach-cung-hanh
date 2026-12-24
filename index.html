@@ -413,6 +413,22 @@ footer .foot-links ul.foot-nav a{min-height:40px;padding:6px 0}
 .foot-zalo{margin:0;font-size:16px;color:#e6eef7}
 .foot-zalo a{font-weight:800;color:#fff;text-decoration:underline;text-underline-offset:4px}
 .disclosure{margin-top:18px;padding-top:13px}
+/* Chân dung Thái: ảnh gốc để nguyên, không chỉnh sửa màu, thu nhỏ bề ngang,
+   chiều cao bằng đúng khối chữ cảm ơn (align-self:stretch), lật ngang
+   (scaleX(-1)) cho mặt quay vô trong. Giữ nguyên dáng chữ nhật, KHÔNG bo
+   tròn/oval: chỉ cho bốn rìa thẳng mềm dần, lan tan vào nền chân trang
+   (mask hai chiều giao nhau). */
+.foot-owner{display:flex;align-items:stretch;margin-top:22px}
+.foot-owner img{flex:none;align-self:stretch;width:86px;height:auto;min-height:0;object-fit:cover;object-position:56% 16%;margin:0 -12px 0 -8px;transform:scaleX(-1);border-radius:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%);mask-composite:intersect}
+/* Khối chữ đẩy xích vô trong khoảng 1cm, chừa mặt hình rõ, không bị chữ lấn. */
+.foot-owner-text{position:relative;z-index:1;min-width:0;margin-left:1cm;text-shadow:0 1px 9px rgba(28,43,58,.75)}
+.foot-owner-text .foot-owner-name{margin:0 0 6px;color:#ffd23f;font-size:18px;font-weight:800;line-height:1.35}
+.foot-owner-text p{margin:0 0 7px;color:#e6eef7;font-size:15.5px;line-height:1.6}
+.foot-owner-text p:last-child{margin-bottom:0}
+.foot-owner-zalo a{font-weight:800;color:#fff;text-decoration:underline;text-underline-offset:4px}
+.disclosure p{margin:0 0 5px}
+.disclosure p:last-child{margin-bottom:0}
+@media(max-width:640px){.foot-owner{margin-top:16px}.foot-owner img{width:66px;margin:0 -8px 0 -6px;object-position:58% 30%}.foot-owner-name{font-size:16.5px}.foot-owner-text p{font-size:14.5px;line-height:1.55}}
 .foot-bottom{justify-content:space-between;flex-wrap:wrap;margin-top:12px;padding-top:12px}
 footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 @media(max-width:640px){
@@ -935,13 +951,6 @@ footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{ou
   .about-ghost{width:54%;height:62%;opacity:.5}
 }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style id="font-dong-bo">
-body,input,select,button,textarea{font-family:'Be Vietnam Pro',system-ui,Arial,sans-serif!important}
-h1,h2,h3,.title,.heading{font-family:'Yeseva One','Be Vietnam Pro',serif!important;font-weight:400!important;letter-spacing:.2px}
-</style>
 </head>
 <body>
 
@@ -1139,7 +1148,6 @@ h1,h2,h3,.title,.heading{font-family:'Yeseva One','Be Vietnam Pro',serif!importa
             <li><a href="#gioi-thieu">Về Hạnh</a></li>
             <li><a href="#noi-bat">Sách nổi bật</a></li>
           </ul>
-          <p class="foot-zalo">Zalo: <a href="https://zalo.me/0949410676" target="_blank" rel="noopener">0949 410 676</a></p>
         </div>
       </div>
       <div class="foot-right">
@@ -1156,7 +1164,19 @@ h1,h2,h3,.title,.heading{font-family:'Yeseva One','Be Vietnam Pro',serif!importa
         </div>
       </div>
     </div>
-    <div class="disclosure">Trang này giới thiệu sách và mời cả nhà sang Shopee để mua. Tiền mua sách, cả nhà thanh toán trực tiếp cho Shopee, ngoài ra không trả gì thêm.</div>
+    <div class="foot-owner">
+      <img src="assets/thai-chan-trang-moi.png" alt="Chân dung Trần Văn Thái" width="1085" height="1450" loading="lazy" decoding="async">
+      <div class="foot-owner-text">
+        <p class="foot-owner-name">Lời cảm ơn!</p>
+        <p>Thái lập trang <strong>Đọc sách cùng Hạnh</strong>, chọn sẵn những cuốn sách hay, bổ ích để cô chú, anh chị tiện chọn mua.</p>
+        <p>Mỗi đơn hàng là một chút lộc xuân (hoa hồng), tiếp thêm động lực để Thái duy trì trang. Trân trọng cảm ơn cô chú, anh chị!</p>
+        <p class="foot-owner-zalo">Zalo: <a href="https://zalo.me/0949410676" target="_blank" rel="noopener">0949 410 676</a></p>
+      </div>
+    </div>
+    <div class="disclosure">
+      <p>♦ Đây là trang tiếp thị liên kết (affiliate) với sàn Shopee.</p>
+      <p>♦ Giá tiền anh chị mua hàng trên trang này thanh toán trực tiếp cho Shopee, ngoài ra không trả gì thêm.</p>
+    </div>
     <div class="foot-bottom">
       <p class="copyright"><span class="copy-ic" aria-hidden="true">©</span><span>Bản quyền thuộc về <span class="brand"><span class="o">Đọc sách</span> cùng Hạnh</span></span></p>
       <div class="foot-arrows">
