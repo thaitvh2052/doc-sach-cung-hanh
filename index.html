@@ -17,7 +17,8 @@
   --gray:#f5f5f5; --line:#e8e2d9; --gold:#f5a623;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-anchor:none}
+body{overflow-anchor:none}
 body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:500;color:var(--ink);background:#fff;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 img{max-width:100%;display:block;filter:contrast(1.04) saturate(1.05)}
 a{color:inherit;text-decoration:none}
@@ -102,8 +103,8 @@ nav a:hover,nav a.on{color:var(--orange)}
 .sec-head .rule{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:12px;color:var(--orange)}
 .sec-head .rule::before,.sec-head .rule::after{content:"";height:1px;width:64px;background:var(--line)}
 .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.cat{border:1px solid var(--line);border-radius:16px;padding:20px 16px;background:#fff;text-align:left;transition:border-color .15s,transform .15s}
-.cat:hover{border-color:var(--orange);transform:translateY(-2px)}
+.cat{border:1px solid var(--line);border-radius:16px;padding:20px 16px;background:#fff;text-align:left;transition:border-color .15s}
+.cat:hover{border-color:var(--orange)}
 .cat .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:10px}
 .cat b{color:var(--navy);font-size:16px;display:block}
 .cat span{font-size:13.5px;color:var(--muted)}
@@ -205,8 +206,8 @@ section[id]{scroll-margin-top:calc(var(--header-h,64px) + 10px)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
-.card{background:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(0,0,0,.06);transition:transform .15s,box-shadow .15s;position:relative}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.card{background:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(0,0,0,.06);transition:box-shadow .15s;position:relative}
+.card:hover{box-shadow:0 10px 24px rgba(0,0,0,.12)}
 .card .thumb{display:block;aspect-ratio:1/1;position:relative}
 .off{position:absolute;top:0;right:0;background:rgba(255,212,36,.95);color:var(--shopee);font-weight:800;font-size:13px;padding:4px 8px;border-radius:0 0 0 8px;z-index:2}
 .card .body{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -262,8 +263,8 @@ footer{background:var(--navy);color:#dbe4ee;padding:36px 0 30px}
 .foot-top{display:flex;align-items:center;gap:24px;flex-wrap:nowrap}
 .foot-tagline{margin:0;font-size:16.5px;line-height:1.5;color:#e6eef7;white-space:nowrap}
 .foot-books{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;max-width:940px;margin:24px auto 0}
-.foot-books a{display:block;border-radius:6px;overflow:hidden;background:#fff;padding:0;transition:transform .15s}
-.foot-books a:hover{transform:translateY(-3px)}
+.foot-books a{display:block;border-radius:6px;overflow:hidden;background:#fff;padding:0}
+.foot-books a:hover{box-shadow:0 8px 18px rgba(0,0,0,.25)}
 .foot-books .cover{width:100%;aspect-ratio:1}
 .foot-source{margin:16px 0 0;color:#c9d6e6;text-align:center;white-space:nowrap}
 .foot-source b{color:#ffb38a}
@@ -464,9 +465,9 @@ footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{ou
   .chips-hint{display:block;margin:0 0 10px;font-size:15px;line-height:1.55;color:#3d4754;font-weight:600}
   /* Điện thoại: nút xuống hàng hiện đủ chữ, thanh vẫn dính theo khi kéo trang;
      lúc dính thì thu gọn nhẹ để đỡ che lưới sách */
-  .chips-bar{transition:box-shadow .2s ease,background .2s ease,padding .2s ease}
+  .chips-bar{transition:box-shadow .2s ease,background .2s ease}
   .chips{gap:7px}
-  .chip{font-size:14.5px;padding:9px 12px;min-height:44px;transition:min-height .2s ease,padding .2s ease}
+  .chip{font-size:14.5px;padding:9px 12px;min-height:44px}
   .chips-bar.is-stuck{padding:7px 10px}
   .chips-bar.is-stuck .chip{font-size:14px;padding:7px 11px;min-height:40px}
   .search button{padding:0 17px}
@@ -565,7 +566,7 @@ footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{ou
 /* Thẻ sách được đưa tới từ khối kháng chiến: viền vàng nhấp nháy để dễ nhận ra,
    ngay dưới là nút Mua trên Shopee */
 .card.flash{box-shadow:0 0 0 4px var(--gold),0 14px 34px rgba(217,79,14,.30);animation:cardFlash 1.15s ease-in-out 2}
-@keyframes cardFlash{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes cardFlash{0%,100%{box-shadow:0 0 0 4px var(--gold),0 14px 34px rgba(217,79,14,.30)}50%{box-shadow:0 0 0 7px var(--gold),0 14px 38px rgba(217,79,14,.42)}}
 /* Ba bước 1, 2, 3: bỏ vòng tròn, số nằm trong icon quyển sách mở */
 .step .n{width:66px;height:52px;border-radius:0;background:none;display:block;margin-bottom:10px}
 .step .n svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 6px rgba(217,79,14,.22))}
@@ -816,9 +817,10 @@ footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{ou
    cùng, hàng nút ngay dưới — kéo suốt lưới sách vẫn thấy, khỏi kéo ngược
    lên tìm. Lúc dính, khối thu gọn (bỏ dòng "GỢI Ý HÔM NAY", nút nhỏ lại)
    để không bít màn hình điện thoại, chừa chỗ hiện sách. ===== */
-.shop-sticky{position:sticky;top:var(--header-h,64px);z-index:40;margin-bottom:16px;border-radius:20px}
+.shop-sticky{position:sticky;top:var(--header-h,64px);z-index:40;margin-bottom:16px;border-radius:20px;pointer-events:none}
+.shop-sticky .shop-bar,.shop-sticky .chips-bar{pointer-events:auto}
 .shop-sticky .chips-bar{position:static;margin-bottom:0}
-.shop-sticky.is-stuck{box-shadow:0 12px 26px rgba(28,43,58,.18)}
+.shop-sticky.is-stuck{box-shadow:none}
 .shop-sticky.is-stuck .shop-bar{padding:10px 14px 6px}
 .shop-sticky.is-stuck .shop-title{display:none}
 .shop-sticky.is-stuck .search{margin-top:0}
@@ -1364,24 +1366,35 @@ function renderGrid(){
    "GỢI Ý HÔM NAY" ẩn đi khi dính nên trừ phần đó ra) */
 function stickyBlockH(){
   var block = document.getElementById("shopSticky");
+  var bar = document.getElementById("chipsBar");
+  var visual = bar.getBoundingClientRect().bottom - block.getBoundingClientRect().top;
+  if(block.classList.contains("is-stuck")) return visual;
   var title = block.querySelector(".shop-title");
-  var extra = (block.classList.contains("is-stuck") || !title || title.offsetParent === null)
-    ? 0 : title.offsetHeight + 8;
-  return block.offsetHeight - extra;
+  var extra = (title && title.offsetParent !== null) ? title.offsetHeight + 8 : 0;
+  return visual - extra;
+}
+/* Bam chon danh muc chi doi mau nut dang chon, khong dung lai ca khoi danh muc
+   o tren (dung lai lam trang dich/rung va mat nut dang bam duoi tay) */
+function updateChips(){
+  document.querySelectorAll("#chips .chip").forEach(function(ch){
+    var on = ch.getAttribute("data-cat") === state.cat;
+    ch.classList.toggle("on", on);
+    ch.setAttribute("aria-pressed", on);
+  });
 }
 function setCat(id, scroll){
   /* Bấm chọn mục thì bỏ chữ đang tìm, hiện trọn sách của mục đó */
   state.cat = id; state.q = ""; state.shown = PAGE;
   document.getElementById("searchInput").value = "";
-  renderCats(); renderGrid();
+  updateChips(); renderGrid();
   if(scroll){
-    /* Đưa về đầu lưới sách, khối tìm kiếm + danh mục dính ngay dưới đầu trang */
+    /* Đưa thẳng về đầu lưới sách, khối tìm kiếm + danh mục dính ngay dưới đầu
+       trang. Nhảy thẳng, không cuộn mượt: cuộn qua lúc khối thu gọn làm trang rung. */
     var headerH = document.querySelector("header").offsetHeight;
     var barH = stickyBlockH();
     var count = document.getElementById("shopCount");
     var y = count.getBoundingClientRect().top + window.scrollY - headerH - barH - 12;
-    var far = Math.abs(y - window.scrollY) > window.innerHeight * 1.5;
-    window.scrollTo({top: Math.max(0, y), behavior: far ? "instant" : "smooth"});
+    window.scrollTo({top: Math.max(0, y), behavior: "instant"});
   }
 }
 /* Bấm vào một cuốn trong khối kháng chiến: mở đúng mục của cuốn đó ở lưới mua,
@@ -1393,14 +1406,13 @@ function goToBook(idx){
   document.getElementById("searchInput").value = "";
   var pos = filtered().indexOf(b);
   state.shown = Math.max(PAGE, pos + 1);
-  renderCats(); renderGrid();
+  updateChips(); renderGrid();
   var card = document.querySelector('.card[data-card-book="' + idx + '"]');
   if(!card) return;
   var headerH = document.querySelector("header").offsetHeight;
   var barH = stickyBlockH();
   var y = card.getBoundingClientRect().top + window.scrollY - headerH - barH - 16;
-  var far = Math.abs(y - window.scrollY) > window.innerHeight * 1.5;
-  window.scrollTo({top: Math.max(0, y), behavior: far ? "instant" : "smooth"});
+  window.scrollTo({top: Math.max(0, y), behavior: "instant"});
   card.classList.add("flash");
   setTimeout(function(){ card.classList.remove("flash"); }, 2600);
   var buy = card.querySelector(".buy");
@@ -1411,7 +1423,13 @@ function goToBook(idx){
 (function(){
   var header = document.querySelector("header"), bar = document.getElementById("chipsBar"),
       block = document.getElementById("shopSticky");
-  function measure(){ document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px"); }
+  function measure(){
+    document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    var wasStuck = block.classList.contains("is-stuck");
+    if(wasStuck){ block.classList.remove("is-stuck"); bar.classList.remove("is-stuck"); }
+    block.style.minHeight = "";
+    block.style.minHeight = block.offsetHeight + "px";
+  }
   var ticking = false;
   function checkStuck(){
     ticking = false;
@@ -1488,7 +1506,7 @@ if("IntersectionObserver" in window){
 var searchTimer = null;
 function applySearch(){
   var q = document.getElementById("searchInput").value.trim();
-  if(q && state.cat !== "all"){ state.cat = "all"; renderCats(); }
+  if(q && state.cat !== "all"){ state.cat = "all"; updateChips(); }
   state.q = q; state.shown = PAGE;
   renderGrid();
   /* Đang kéo sâu trong lưới sách mà gõ tìm ở khối dính trên cùng thì đưa
@@ -1497,7 +1515,7 @@ function applySearch(){
   if(block.classList.contains("is-stuck")){
     var headerH = document.querySelector("header").offsetHeight;
     var count = document.getElementById("shopCount");
-    var y = count.getBoundingClientRect().top + window.scrollY - headerH - block.offsetHeight - 8;
+    var y = count.getBoundingClientRect().top + window.scrollY - headerH - stickyBlockH() - 8;
     if(Math.abs(y - window.scrollY) > 4) window.scrollTo({top: Math.max(0, y), behavior: "instant"});
   }
 }
@@ -1717,6 +1735,8 @@ function renderFooterBooks(){
 })();
 
 renderCats(); renderMemory(); renderFeatured(); renderGrid(); renderFooterBooks();
+/* Nút danh mục đã hiện đủ: đo lại chiều cao khối tìm kiếm + danh mục để giữ chỗ cố định, khỏi rung */
+window.dispatchEvent(new Event("resize"));
 </script>
 </body>
 </html>
